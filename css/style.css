@@ -1,0 +1,2874 @@
+/* ==========================================================================
+   VELORA — style.css
+   Main styles. Layout changes for phones/tablets are in responsive.css and
+   motion/animations are in animations.css.
+
+   TABLE OF CONTENTS
+    1. Design tokens (colours, fonts, spacing)
+    2. Reset and base
+    3. Layout helpers and section headings
+    4. Buttons, icons, form fields
+    5. Header, navbar, mobile menu
+    6. Hero and page banners
+    7. Split blocks and image frames
+    8. Dish cards and photo placeholders
+    9. Home page sections (chef special, ambience, testimonials, offers, CTA)
+   10. About page
+   11. Menu page
+   12. Gallery and lightbox
+   13. Reservation and contact pages
+   14. Footer
+   15. Cart drawer
+   16. Dish pop-up (modal)
+   17. Toast, back-to-top, experience reel
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   Change a colour here and it changes everywhere.
+   ========================================================================== */
+:root {
+  --black: #0B0B0B;
+  --charcoal: #191919;
+  --charcoal-light: #222222;
+  --gold: #C6A56B;
+  --gold-light: #E0C79B;
+  --gold-line: rgba(198, 165, 107, 0.28);
+  --gold-glow: rgba(198, 165, 107, 0.12);
+  --cream: #F4EBDD;
+  --cream-soft: rgba(244, 235, 221, 0.78);
+  --cream-muted: rgba(244, 235, 221, 0.56);
+  --error: #E58B7D;
+  --success: #8DBF8E;
+
+  --font-heading: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+
+  --container: 1200px;
+  --container-wide: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 84px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: dark;
+}
+
+
+/* ==========================================================================
+   2. RESET AND BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--cream-soft);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, h4, p, figure, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--cream);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* Every icon is an inline SVG with this viewBox. One rule styles them all. */
+svg[viewBox="0 0 24 24"] {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   3. LAYOUT HELPERS AND SECTION HEADINGS
+   ========================================================================== */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.section--charcoal {
+  background: var(--charcoal);
+}
+
+.section-head {
+  max-width: 46rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.section-head p {
+  margin-top: 1rem;
+}
+
+/* Small gold label above a heading */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+.eyebrow--left::before {
+  display: none;
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+}
+
+/* Thin gold line with a small diamond in the middle */
+.gold-rule {
+  position: relative;
+  width: 7rem;
+  height: 1px;
+  margin: 1.6rem auto 0;
+  background: var(--gold-line);
+}
+
+.gold-rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.gold-rule--left {
+  margin-left: 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-footer {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   4. BUTTONS, ICON BUTTONS, FORM FIELDS
+   ========================================================================== */
+.btn {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 0.9rem 2rem;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+/* The gold "wipe" that slides in from the left on hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: var(--black);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Solid gold button: a lighter wipe on hover */
+.btn--gold {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.btn--gold::before {
+  background: var(--cream);
+}
+
+.btn--gold:hover,
+.btn--gold:focus-visible {
+  border-color: var(--cream);
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.link-btn {
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--cream-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.3s;
+}
+
+.link-btn:hover {
+  color: var(--gold);
+}
+
+.link-btn--danger:hover {
+  color: var(--error);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ----- Form fields ----- */
+.field {
+  margin-bottom: 1.2rem;
+}
+
+.field label,
+.choice-group legend,
+.cart-promo label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.optional {
+  color: var(--cream-muted);
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.field input,
+.field select,
+.field textarea,
+.cart-promo input,
+.search-field input,
+.select-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(244, 235, 221, 0.2);
+  border-radius: 0;
+  background: #111111;
+  color: var(--cream);
+  font-size: 1rem;        /* 16px stops iPhones from zooming into the field */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder,
+.cart-promo input::placeholder,
+.search-field input::placeholder {
+  color: rgba(244, 235, 221, 0.38);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.cart-promo input:focus,
+.search-field input:focus,
+.select-field select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+.field input.has-error,
+.field select.has-error,
+.field textarea.has-error {
+  border-color: var(--error);
+}
+
+.field__error {
+  min-height: 0;
+  margin-top: 0.35rem;
+  color: var(--error);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+/* Custom dropdown arrow */
+.field select,
+.select-field select {
+  appearance: none;
+  padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6A56B' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 18px;
+}
+
+/* ----- Radio buttons that look like buttons ----- */
+.choice-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 0;
+}
+
+.choice-group legend {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.choice {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: block;
+  padding: 0.8rem 0.5rem;
+  border: 1px solid var(--gold-line);
+  color: var(--cream);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.choice input:checked + span {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ----- Quantity control (used in cart and pop-up) ----- */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--gold-line);
+}
+
+.qty button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  transition: background 0.3s, color 0.3s;
+}
+
+.qty button:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.qty span {
+  min-width: 2.2rem;
+  color: var(--cream);
+  font-weight: 500;
+  text-align: center;
+}
+
+.qty--large button {
+  width: 46px;
+  height: 46px;
+}
+
+
+/* ==========================================================================
+   5. HEADER, NAVBAR, MOBILE MENU
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 960;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: min(100% - 2 * var(--gutter), var(--container-wide));
+  height: var(--header-height);
+  margin-inline: auto;
+  transition: height 0.4s var(--ease);
+}
+
+/* Turns solid after scrolling (class added by main.js) */
+.site-header.is-scrolled {
+  border-bottom-color: var(--gold-line);
+  background: rgba(11, 11, 11, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-header.is-scrolled .site-header__inner {
+  height: 70px;
+}
+
+/* ----- Logo ----- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-heading);
+  line-height: 1;
+  transform: rotate(45deg);
+}
+
+/* The diamond is the box rotated 45 degrees. The "V" is drawn by ::before and
+   rotated back, so the letter stays upright. */
+.brand__mark::before {
+  content: "V";
+  font-size: 1.35rem;
+  transform: rotate(-45deg);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand__name {
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+
+.brand__sub {
+  margin-top: 0.3rem;
+  color: var(--gold);
+  font-size: 0.58rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+}
+
+/* ----- Desktop links ----- */
+.main-nav ul {
+  display: flex;
+  gap: clamp(1.2rem, 2.3vw, 2.6rem);
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--cream);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+/* The gold underline that grows on hover and stays on the active page */
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.main-nav a:hover,
+.main-nav a.is-active {
+  color: var(--gold);
+}
+
+.main-nav a:hover::after,
+.main-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ----- Cart button with live count ----- */
+.cart-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.cart-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cart-button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.cart-button__count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cart-button__count.is-hidden {
+  display: none;
+}
+
+/* ----- Hamburger (shown on small screens by responsive.css) ----- */
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 1.5px;
+  background: var(--cream);
+  transition: transform 0.4s var(--ease), opacity 0.3s;
+}
+
+.menu-toggle span:nth-child(1) { top: 16px; }
+.menu-toggle span:nth-child(2) { top: 22px; }
+.menu-toggle span:nth-child(3) { top: 28px; }
+
+body.menu-open .menu-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+body.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+body.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ----- Full-screen mobile menu ----- */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--header-height) + 1rem) var(--gutter) 2rem;
+  background: var(--black);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-14px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), visibility 0s 0.45s;
+}
+
+body.menu-open .mobile-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+body.menu-open .site-header {
+  border-bottom-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.mobile-menu ul {
+  text-align: center;
+}
+
+.mobile-menu li {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+body.menu-open .mobile-menu li {
+  opacity: 1;
+  transform: none;
+}
+
+body.menu-open .mobile-menu li:nth-child(1) { transition-delay: 0.10s; }
+body.menu-open .mobile-menu li:nth-child(2) { transition-delay: 0.16s; }
+body.menu-open .mobile-menu li:nth-child(3) { transition-delay: 0.22s; }
+body.menu-open .mobile-menu li:nth-child(4) { transition-delay: 0.28s; }
+body.menu-open .mobile-menu li:nth-child(5) { transition-delay: 0.34s; }
+body.menu-open .mobile-menu li:nth-child(6) { transition-delay: 0.40s; }
+
+.mobile-menu li a {
+  display: block;
+  padding: 0.55rem;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 8vw, 2.7rem);
+  transition: color 0.3s;
+}
+
+.mobile-menu li a.is-active,
+.mobile-menu li a:hover {
+  color: var(--gold);
+}
+
+.mobile-menu__footer {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.mobile-menu__footer p {
+  margin-top: 1.2rem;
+  color: var(--cream-muted);
+  font-size: 0.85rem;
+}
+
+
+/* ==========================================================================
+   6. HERO AND PAGE BANNERS
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Extra height top and bottom so the parallax shift never shows an edge */
+.hero__media,
+.page-hero__media {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -2;
+}
+
+.hero__media img,
+.page-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark layer so white text is easy to read on any photo */
+.hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--black) 0%, rgba(11, 11, 11, 0) 32%),
+    rgba(11, 11, 11, 0.58);
+}
+
+.hero__content {
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: 6rem;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: clamp(2.6rem, 8vw, 7rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Each line is clipped, and the text inside slides up (see animations.css) */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero__line > span {
+  display: block;
+}
+
+.hero__text {
+  max-width: 38rem;
+  margin: 1.8rem auto 0;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.6rem;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--cream-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.hero__scroll::after {
+  content: "";
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+/* Smaller banner used on the other pages */
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(340px, 54vh, 540px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-hero--compact {
+  min-height: clamp(280px, 40vh, 400px);
+}
+
+.page-hero__content {
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  letter-spacing: 0.04em;
+}
+
+.page-hero p {
+  max-width: 36rem;
+  margin-top: 1rem;
+}
+
+
+/* ==========================================================================
+   7. SPLIT BLOCKS AND IMAGE FRAMES
+   ========================================================================== */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.split--reverse > :first-child {
+  order: 2;
+}
+
+.split__text > p + p {
+  margin-top: 1.1rem;
+}
+
+.split__text .btn {
+  margin-top: 2rem;
+}
+
+/* A frame crops its image to a fixed shape without stretching it */
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.frame:hover img {
+  transform: scale(1.04);
+}
+
+.ratio-4-5 { aspect-ratio: 4 / 5; }
+.ratio-4-3 { aspect-ratio: 4 / 3; }
+.ratio-3-2 { aspect-ratio: 3 / 2; }
+.ratio-16-9 { aspect-ratio: 16 / 9; }
+.ratio-1-1 { aspect-ratio: 1 / 1; }
+
+/* Thin gold line inside the image edge */
+.frame--outline::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(198, 165, 107, 0.45);
+  pointer-events: none;
+}
+
+/* Two overlapping photos (home page "About" block) */
+.collage {
+  position: relative;
+  padding-bottom: 14%;
+}
+
+.collage__main {
+  width: 82%;
+}
+
+.collage__small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  border: 8px solid var(--black);
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 3rem;
+  margin-top: 2.2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gold-line);
+}
+
+.stat-row strong {
+  display: block;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.stat-row span {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   8. DISH CARDS AND PHOTO PLACEHOLDERS
+   ========================================================================== */
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: clamp(1.1rem, 2vw, 1.8rem);
+}
+
+.dish-grid--four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.dish-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gold-line);
+  background: var(--charcoal);
+  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s;
+}
+
+.dish-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transform: translateY(-5px);
+}
+
+/* The photo area. Every photo frame has the placeholder behind the image. */
+[data-photo-frame] {
+  position: relative;
+  overflow: hidden;
+  background: #121212;
+}
+
+.dish-card__media {
+  aspect-ratio: 4 / 3;
+}
+
+[data-photo-frame] > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.dish-card:hover [data-photo-frame] > img {
+  transform: scale(1.07);
+}
+
+/* "Photo coming soon" frame */
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 10px;                      /* leaves a small gap around the dashed line */
+  border: 1px dashed var(--gold-line);
+  background: #121212;
+}
+
+.photo-placeholder__mark {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  line-height: 1;
+  opacity: 0.55;
+}
+
+.photo-placeholder__text {
+  color: var(--cream-muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.photo-placeholder--mini {
+  margin: 0;
+  border-style: solid;
+}
+
+.dish-card__badges {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 2;
+}
+
+/* Veg / Non-veg label */
+.diet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.6rem 0.28rem 0.5rem;
+  border: 1px solid var(--gold-line);
+  background: rgba(11, 11, 11, 0.82);
+  color: var(--cream);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+.diet-badge i {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+}
+
+.diet-badge i::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.diet-badge--veg i { color: #5FAE6E; }
+.diet-badge--nonveg i { color: #D2584B; }
+
+.dish-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.3rem 1.3rem 1.4rem;
+}
+
+.dish-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.dish-card__category {
+  color: var(--gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.dish-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--gold-line);
+  color: var(--cream);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tag--chef {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.dish-card__name {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.dish-card__desc {
+  margin-top: 0.55rem;
+  color: var(--cream-muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.dish-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+}
+
+.dish-card__price {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.dish-card__actions {
+  display: flex;
+  flex-wrap: wrap;            /* on very narrow phones the two buttons stack */
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.dish-card__actions .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+
+/* ==========================================================================
+   9. HOME PAGE SECTIONS
+   ========================================================================== */
+
+/* ----- Chef's special ----- */
+.chef-special__price {
+  margin: 1.2rem 0 0.4rem;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+}
+
+.chef-special__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.chef-special__actions .btn {
+  margin-top: 0;
+}
+
+.chef-special__note {
+  margin-top: 1.4rem;
+  color: var(--cream-muted);
+  font-size: 0.85rem;
+}
+
+/* ----- Ambience ----- */
+.ambience-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: clamp(0.8rem, 1.6vw, 1.4rem);
+}
+
+.ambience-item {
+  position: relative;
+  min-height: 340px;
+}
+
+.ambience-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.ambience-item:hover img {
+  transform: scale(1.05);
+}
+
+.ambience-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3.5rem 1.4rem 1.3rem;
+  background: linear-gradient(to top, rgba(11, 11, 11, 0.9), transparent);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+}
+
+.ambience-item figcaption small {
+  display: block;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+/* ----- Testimonials ----- */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  border: 1px solid var(--gold-line);
+  background: var(--charcoal);
+}
+
+.testimonial__stars {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 1.2rem;
+  color: var(--gold);
+}
+
+.testimonial__stars svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.testimonial__quote {
+  flex: 1;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.testimonial__author {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--gold-line);
+  color: var(--cream);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.testimonial__author span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--cream-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.sample-label {
+  margin-top: 0.6rem;
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ----- Offers ----- */
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+
+.offer {
+  position: relative;
+  padding: clamp(1.8rem, 3vw, 2.6rem);
+  border: 1px solid var(--gold-line);
+  background: var(--black);
+  text-align: center;
+}
+
+/* Gold corner notches */
+.offer::before,
+.offer::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--gold);
+}
+
+.offer::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.offer::after {
+  right: -1px;
+  bottom: -1px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.offer__title {
+  font-size: 1.7rem;
+}
+
+.offer p {
+  margin-top: 0.7rem;
+  color: var(--cream-muted);
+}
+
+.offer__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px dashed var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  transition: background 0.3s, color 0.3s;
+}
+
+.offer__code:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.offer__hint {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+/* ----- Reservation call-to-action band ----- */
+.cta-band {
+  position: relative;
+  padding-block: clamp(5rem, 11vw, 9rem);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.cta-band__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.cta-band__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 11, 11, 0.72);
+}
+
+.cta-band p {
+  max-width: 34rem;
+  margin: 1.2rem auto 0;
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.4rem;
+}
+
+
+/* ==========================================================================
+   10. ABOUT PAGE
+   ========================================================================== */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+}
+
+.pillar {
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--gold);
+  background: var(--charcoal);
+}
+
+.pillar__number {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.pillar h3 {
+  margin: 1rem 0 0.7rem;
+  font-size: 1.6rem;
+}
+
+.pillar p {
+  color: var(--cream-muted);
+}
+
+/* Journey timeline */
+.timeline {
+  position: relative;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.55rem;
+  width: 1px;
+  background: var(--gold-line);
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 2.6rem 2.8rem;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.timeline__label {
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.timeline__item h3 {
+  margin: 0.3rem 0 0.5rem;
+  font-size: 1.7rem;
+}
+
+/* Three interior photos in a row */
+.photo-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.7rem, 1.6vw, 1.3rem);
+}
+
+.photo-trio .frame {
+  aspect-ratio: 4 / 5;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+
+.value {
+  padding: 1.8rem 1.4rem;
+  border: 1px solid var(--gold-line);
+  text-align: center;
+}
+
+.value h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.45rem;
+}
+
+.value p {
+  color: var(--cream-muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+
+/* ==========================================================================
+   11. MENU PAGE
+   ========================================================================== */
+.menu-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.4rem;
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 460px;
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  color: var(--gold);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-field input {
+  padding-left: 2.9rem;
+}
+
+.menu-toolbar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.select-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--cream);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.select-field select {
+  min-width: 200px;
+}
+
+/* Veg / Non-veg switch */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--gold-line);
+}
+
+.segmented button {
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--gold-line);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* Popular / Chef's picks quick filters */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.chip {
+  min-height: 38px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 40px;
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.chip:hover {
+  border-color: var(--gold);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* Category tabs stay under the navbar while scrolling the menu */
+.category-tabs-wrap {
+  position: sticky;
+  top: 70px;
+  z-index: 50;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--gold-line);
+  background: rgba(11, 11, 11, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.category-tabs {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tabs button {
+  position: relative;
+  flex-shrink: 0;
+  min-height: 52px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--cream-muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.category-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease);
+}
+
+.category-tabs button:hover,
+.category-tabs button[aria-selected="true"] {
+  color: var(--gold);
+}
+
+.category-tabs button[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.menu-count {
+  margin: 1.6rem 0 1.4rem;
+  color: var(--cream-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.menu-empty {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.menu-empty h3 {
+  font-size: 1.8rem;
+}
+
+.menu-empty p {
+  margin: 0.6rem 0 1.6rem;
+}
+
+
+/* ==========================================================================
+   12. GALLERY AND LIGHTBOX
+   ========================================================================== */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
+}
+
+/* Columns keep each photo's natural shape (no ugly cropping) */
+.gallery-grid {
+  column-count: 3;
+  column-gap: clamp(0.7rem, 1.4vw, 1.2rem);
+}
+
+.gallery-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 clamp(0.7rem, 1.4vw, 1.2rem);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--charcoal);
+  break-inside: avoid;
+  cursor: zoom-in;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  transition: transform 1.1s var(--ease);
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+  transform: scale(1.06);
+}
+
+.gallery-item__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3rem 1.1rem 1rem;
+  background: linear-gradient(to top, rgba(11, 11, 11, 0.88), transparent);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.gallery-item:hover .gallery-item__caption,
+.gallery-item:focus-visible .gallery-item__caption {
+  opacity: 1;
+  transform: none;
+}
+
+.gallery-note {
+  margin-top: 2.5rem;
+  color: var(--cream-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 5, 0.96);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease), visibility 0s 0.4s;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(92vw, 1300px);
+  padding: 0 1rem;
+}
+
+.lightbox__figure img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.3s;
+}
+
+.lightbox__figure img.is-changing {
+  opacity: 0;
+}
+
+.lightbox__caption {
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.lightbox__caption small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  background: rgba(11, 11, 11, 0.6);
+}
+
+.lightbox__close {
+  top: 1.2rem;
+  right: 1.2rem;
+}
+
+.lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__nav--prev { left: 1.2rem; }
+.lightbox__nav--next { right: 1.2rem; }
+
+
+/* ==========================================================================
+   13. RESERVATION AND CONTACT PAGES
+   ========================================================================== */
+.form-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.form-card {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--gold-line);
+  background: var(--charcoal);
+}
+
+.form-card h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+}
+
+.form-card__intro {
+  margin: 0.8rem 0 1.8rem;
+  color: var(--cream-muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.2rem;
+}
+
+.form-grid .field--full {
+  grid-column: 1 / -1;
+}
+
+/* Gold-edged information box */
+.notice {
+  margin-bottom: 1.8rem;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--gold);
+  background: rgba(198, 165, 107, 0.07);
+  color: var(--cream-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.notice strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.form-success {
+  margin-top: 1.2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--success);
+  color: var(--success);
+  font-size: 0.92rem;
+}
+
+.aside-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.info-card {
+  padding: 1.6rem;
+  border: 1px solid var(--gold-line);
+}
+
+.info-card h3 {
+  margin-bottom: 0.9rem;
+  font-size: 1.5rem;
+}
+
+.info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.55rem 0;
+}
+
+.info-list svg {
+  margin-top: 0.3rem;
+  color: var(--gold);
+}
+
+.info-list a:hover {
+  color: var(--gold);
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(244, 235, 221, 0.09);
+}
+
+.hours-list li:last-child {
+  border-bottom: 0;
+}
+
+.hours-list span:last-child {
+  color: var(--cream);
+  text-align: right;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.map-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+  background: var(--charcoal);
+  /* A fixed, fluid height (not aspect-ratio): aspect-ratio plus min-height
+     made the box wider than a phone screen. */
+  height: clamp(300px, 42vw, 480px);
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.85) invert(0.92) contrast(0.9) hue-rotate(180deg);
+}
+
+.map-caption {
+  margin-top: 0.8rem;
+  color: var(--cream-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   14. FOOTER
+   ========================================================================== */
+.site-footer {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--gold-line);
+  background: #080808;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.2fr 1.3fr;
+  gap: clamp(1.8rem, 4vw, 3.5rem);
+}
+
+.site-footer__about p {
+  max-width: 22rem;
+  margin: 1.4rem 0;
+  color: var(--cream-muted);
+  font-size: 0.93rem;
+}
+
+.site-footer__title {
+  margin-bottom: 1.2rem;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.site-footer__links li + li {
+  margin-top: 0.5rem;
+}
+
+.site-footer__links a,
+.site-footer__contact a {
+  color: var(--cream-soft);
+  transition: color 0.3s;
+}
+
+.site-footer__links a:hover,
+.site-footer__contact a:hover {
+  color: var(--gold);
+}
+
+.site-footer__hours li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0;
+  font-size: 0.93rem;
+}
+
+.site-footer__hours li span:first-child {
+  color: var(--cream);
+}
+
+.site-footer__hours li span:last-child {
+  color: var(--cream-muted);
+}
+
+.site-footer__contact li {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.35rem 0;
+  font-size: 0.93rem;
+}
+
+.site-footer__contact svg {
+  margin-top: 0.3rem;
+  color: var(--gold);
+}
+
+.social-links {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  color: var(--cream);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.social-links a:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-block: 1.6rem;
+  border-top: 1px solid rgba(244, 235, 221, 0.1);
+  color: var(--cream-muted);
+  font-size: 0.82rem;
+}
+
+
+/* ==========================================================================
+   15. CART DRAWER
+   ========================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease), visibility 0s 0.4s;
+}
+
+.overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1010;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 470px);
+  height: 100%;
+  height: 100dvh;
+  border-left: 1px solid var(--gold-line);
+  background: var(--charcoal);
+  visibility: hidden;
+  transform: translateX(104%);
+  transition: transform 0.55s var(--ease), visibility 0s 0.55s;
+}
+
+.cart-drawer.is-open {
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.cart-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.cart-drawer__header h2 {
+  font-size: 1.8rem;
+}
+
+.cart-drawer__body {
+  flex: 1;
+  padding: 0.5rem 1.5rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cart-empty {
+  padding: 4rem 0.5rem;
+  text-align: center;
+}
+
+.cart-empty__title {
+  margin-bottom: 0.5rem;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+}
+
+.cart-empty .btn {
+  margin-top: 1.6rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(244, 235, 221, 0.1);
+}
+
+.cart-item__thumb {
+  position: relative;
+  align-self: start;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  background: #121212;
+}
+
+.cart-item__thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item__name {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.cart-item__extras {
+  margin-top: 0.3rem;
+}
+
+.cart-item__extras li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  color: var(--gold);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.cart-item__unit {
+  margin-top: 0.2rem;
+  color: var(--cream-muted);
+  font-size: 0.8rem;
+}
+
+.cart-item__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.cart-item__controls .qty button {
+  width: 34px;
+  height: 34px;
+}
+
+.cart-item__total {
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.cart-promo {
+  margin-top: 1.4rem;
+}
+
+.cart-promo__row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cart-promo__row input {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cart-promo__message {
+  min-height: 0;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.cart-promo__message:empty {
+  display: none;
+}
+
+.cart-promo__message.is-error { color: var(--error); }
+.cart-promo__message.is-success { color: var(--success); }
+
+/* Bill */
+.cart-bill {
+  margin: 1.4rem 0;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--gold-line);
+  background: rgba(11, 11, 11, 0.5);
+}
+
+.bill__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  font-size: 0.93rem;
+}
+
+.bill__row dd {
+  color: var(--cream);
+}
+
+.bill__row--strong {
+  margin-top: 0.4rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(244, 235, 221, 0.12);
+  color: var(--cream);
+}
+
+.bill__row--discount dt,
+.bill__row--discount dd {
+  color: var(--success);
+}
+
+.bill__row--total {
+  margin-top: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--gold);
+}
+
+.bill__row--total dt {
+  color: var(--cream);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bill__row--total dd {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.cart-details h3 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.cart-details .field {
+  margin-bottom: 1rem;
+}
+
+.cart-drawer__footer {
+  padding: 1.1rem 1.5rem 1.3rem;
+  border-top: 1px solid var(--gold-line);
+  background: var(--charcoal-light);
+  text-align: center;
+}
+
+.cart-footer__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.cart-footer__total span {
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cart-footer__total strong {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+.cart-footer__total ~ .link-btn {
+  margin-top: 0.4rem;
+}
+
+.cart-footnote {
+  margin-top: 0.5rem;
+  color: var(--cream-muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   16. DISH POP-UP (MODAL)
+   ========================================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease), visibility 0s 0.4s;
+}
+
+.modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.modal__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  width: min(100%, 940px);
+  max-height: min(92vh, 640px);
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+  background: var(--charcoal);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  transform: translateY(26px) scale(0.98);
+  transition: transform 0.55s var(--ease);
+}
+
+.modal.is-open .modal__panel {
+  transform: none;
+}
+
+.modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 5;
+  background: rgba(11, 11, 11, 0.7);
+}
+
+.modal__media {
+  min-height: 100%;
+}
+
+.modal__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.modal__scroll {
+  flex: 1;
+  padding: clamp(1.5rem, 3vw, 2.4rem) clamp(1.3rem, 3vw, 2.4rem) 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding-right: 3rem;
+}
+
+.modal__title {
+  margin-top: 0.8rem;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+}
+
+.modal__price {
+  margin-top: 0.4rem;
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+}
+
+.modal__desc {
+  margin-top: 0.9rem;
+  color: var(--cream-muted);
+}
+
+.extras {
+  margin: 1.6rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.extras legend {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0 0 0.6rem;
+  border-bottom: 1px solid var(--gold-line);
+  color: var(--cream);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.extras legend span {
+  color: var(--cream-muted);
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.extras__none {
+  margin-top: 1.4rem;
+  padding: 1rem;
+  border: 1px dashed var(--gold-line);
+  color: var(--cream-muted);
+  font-size: 0.9rem;
+}
+
+.extra-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 52px;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(244, 235, 221, 0.08);
+  cursor: pointer;
+}
+
+.extra-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.extra-option__box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--gold);
+  color: transparent;
+  transition: background 0.25s, color 0.25s;
+}
+
+.extra-option__box svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+
+.extra-option input:checked + .extra-option__box {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.extra-option input:focus-visible + .extra-option__box {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.extra-option__name {
+  flex: 1;
+  color: var(--cream);
+}
+
+.extra-option__price {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem clamp(1.3rem, 3vw, 2.4rem) 1.4rem;
+  border-top: 1px solid var(--gold-line);
+  background: var(--charcoal-light);
+}
+
+.modal__add {
+  flex: 1;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-inline: 1.1rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;      /* keeps "Add to Cart" and the price on one line */
+}
+
+
+/* ==========================================================================
+   17. TOAST, BACK-TO-TOP, EXPERIENCE REEL
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(100% - 2rem, 460px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.9rem 1.3rem;
+  border: 1px solid var(--gold);
+  background: rgba(20, 20, 20, 0.97);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--cream);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 800;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--gold);
+  background: rgba(11, 11, 11, 0.9);
+  color: var(--gold);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.4s, transform 0.4s var(--ease), visibility 0s 0.4s, background 0.3s, color 0.3s;
+}
+
+.back-to-top svg {
+  transform: rotate(-90deg);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.back-to-top:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* "Watch Experience" reel (home page) */
+.reel {
+  position: fixed;
+  inset: 0;
+  z-index: 1030;
+  background: #050505;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s var(--ease), visibility 0s 0.5s;
+}
+
+.reel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.reel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.reel__slide.is-active {
+  opacity: 1;
+}
+
+.reel__slide img,
+.reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel video {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  background: #000;
+}
+
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.85), transparent 45%);
+  pointer-events: none;
+}
+
+.reel__caption {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2rem, 6vh, 4rem);
+  z-index: 2;
+  width: min(100% - 2rem, 40rem);
+  color: var(--cream);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.reel__caption h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.reel__caption p {
+  margin-top: 0.4rem;
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.reel__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 3;
+  background: rgba(11, 11, 11, 0.6);
+}
+
+
+/* ==========================================================================
+   18. SKIP LINK (keyboard users can jump straight to the content)
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 3000;
+  padding: 0.7rem 1.1rem;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform 0.3s;
+}
+
+.skip-link:focus {
+  transform: none;
+}
