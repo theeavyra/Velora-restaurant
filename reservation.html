@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reservation | VELORA Fine Dining</title>
+  <meta name="description" content="Request a table at VELORA. Fill in your details and send your reservation request on WhatsApp.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript><style>.preloader { display: none; }</style></noscript>
+</head>
+
+<body data-page="reservation">
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__mark"></span>
+      <span class="preloader__word">VELORA</span>
+      <span class="preloader__line"></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--compact">
+      <div class="page-hero__media" data-parallax="0.1">
+        <img src="assets/images/ambience/art-deco-dining-room.jpg"
+             srcset="assets/images/ambience/art-deco-dining-room-800.jpg 800w,
+                     assets/images/ambience/art-deco-dining-room.jpg 1200w"
+             sizes="100vw" alt="" fetchpriority="high">
+      </div>
+      <div class="container page-hero__content">
+        <p class="eyebrow eyebrow--left">Reservation</p>
+        <h1>Reserve Your Table</h1>
+        <p>Tell us when you would like to dine and we will do our best to have your table ready.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(2.5rem, 5vw, 4rem);">
+      <div class="container form-layout">
+
+        <!-- ===================== RESERVATION FORM ===================== -->
+        <div class="form-card reveal">
+          <h2>Table Reservation Request</h2>
+          <p class="form-card__intro">Fields marked with * are required.</p>
+
+          <div class="notice">
+            <strong>Please note:</strong> this form sends a <em>request</em>. Your table is
+            <strong>not confirmed</strong> until VELORA replies to you on WhatsApp.
+          </div>
+
+          <form id="reservationForm" novalidate>
+            <div class="form-grid">
+
+              <div class="field field--full">
+                <label for="resName">Full name *</label>
+                <input type="text" id="resName" name="name" autocomplete="name" placeholder="Your full name" required>
+                <p class="field__error" id="resNameError"></p>
+              </div>
+
+              <div class="field">
+                <label for="resPhone">Phone number *</label>
+                <input type="tel" id="resPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 98765 43210" required>
+                <p class="field__error" id="resPhoneError"></p>
+              </div>
+
+              <div class="field">
+                <label for="resEmail">Email <span class="optional">(optional)</span></label>
+                <input type="email" id="resEmail" name="email" autocomplete="email" placeholder="you@example.com">
+                <p class="field__error" id="resEmailError"></p>
+              </div>
+
+              <div class="field">
+                <label for="resDate">Date *</label>
+                <input type="date" id="resDate" name="date" required>
+                <p class="field__error" id="resDateError"></p>
+              </div>
+
+              <div class="field">
+                <label for="resTime">Time *</label>
+                <select id="resTime" name="time" required>
+                  <option value="">Select a time</option>
+                </select>
+                <p class="field__error" id="resTimeError"></p>
+              </div>
+
+              <div class="field field--full">
+                <label for="resGuests">Number of guests *</label>
+                <select id="resGuests" name="guests" required>
+                  <option value="">Select guests</option>
+                </select>
+                <p class="field__error" id="resGuestsError"></p>
+              </div>
+
+              <div class="field field--full">
+                <label for="resRequests">Special requests <span class="optional">(optional)</span></label>
+                <textarea id="resRequests" name="requests" rows="4" maxlength="500"
+                          placeholder="Occasion, allergies, seating preference..."></textarea>
+              </div>
+            </div>
+
+            <button class="btn btn--gold btn--block" type="submit" id="reserveSubmitBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.3 19.3l-4.8 1.2Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .7a4 4 0 0 1-2-2l.7-1-1-2L9 8.5Z"/></svg>
+              <span>Book Table via WhatsApp</span>
+            </button>
+
+            <p class="form-success" id="reservationSuccess" role="status" hidden>
+              WhatsApp should now be open with your request ready. Please press <strong>Send</strong>
+              in WhatsApp. Your table is only reserved once VELORA confirms it.
+            </p>
+          </form>
+        </div>
+
+        <!-- ===================== SIDE INFORMATION ===================== -->
+        <aside class="aside-stack">
+          <div class="frame frame--outline ratio-4-3 img-reveal">
+            <img src="assets/images/ambience/burgundy-mirror-room.jpg"
+                 srcset="assets/images/ambience/burgundy-mirror-room-800.jpg 800w,
+                         assets/images/ambience/burgundy-mirror-room.jpg 1529w"
+                 sizes="(max-width: 992px) 90vw, 35vw"
+                 alt="A candlelit table in a burgundy velvet room with gilded mirrors"
+                 loading="lazy" decoding="async">
+          </div>
+
+          <div class="info-card reveal">
+            <h3>Opening Hours</h3>
+            <ul class="hours-list" id="reservationHours"></ul>
+          </div>
+
+          <div class="info-card reveal" data-delay="100">
+            <h3>Good to Know</h3>
+            <ul class="info-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>We hold your table for 15 minutes after the booked time.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>For groups above the maximum, please message us on WhatsApp.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Tell us about allergies and celebrations in special requests.</span></li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/dish-ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reservation.js"></script>
+</body>
+</html>

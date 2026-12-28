@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VELORA | The Art of Fine Dining</title>
+  <meta name="description" content="VELORA is a luxury fine dining restaurant. Explore our menu, reserve a table or order your favourite dishes on WhatsApp.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Cormorant Garamond (headings) and Jost (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Tells the CSS that JavaScript is running (used by the animations) -->
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript><style>.preloader { display: none; }</style></noscript>
+</head>
+
+<body data-page="home">
+
+  <!-- Golden intro (shown once per visit, removed by main.js) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__mark"></span>
+      <span class="preloader__word">VELORA</span>
+      <span class="preloader__line"></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- The navbar is created by js/layout.js -->
+  <header id="siteHeader"></header>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-label="Welcome to VELORA">
+      <div class="hero__media" data-parallax="0.12">
+        <img src="assets/images/ambience/crystal-table-setting.jpg"
+             srcset="assets/images/ambience/crystal-table-setting-800.jpg 800w,
+                     assets/images/ambience/crystal-table-setting.jpg 1518w"
+             sizes="100vw"
+             alt="A candlelit table set with crystal glasses at VELORA"
+             fetchpriority="high">
+      </div>
+
+      <div class="container hero__content">
+        <p class="eyebrow hero__fade hero__fade--1">Welcome to VELORA</p>
+
+        <h1 class="hero__title">
+          <span class="hero__line"><span>The Art of</span></span>
+          <span class="hero__line"><span>Fine Dining.</span></span>
+        </h1>
+
+        <p class="hero__text hero__fade hero__fade--2">
+          Seasonal produce, patient technique and warm hospitality, served at a candlelit table.
+        </p>
+
+        <div class="hero__actions hero__fade hero__fade--3">
+          <a class="btn btn--gold" href="menu.html">Explore Menu</a>
+          <button class="btn" type="button" id="watchExperienceBtn">Watch Experience</button>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#about">Scroll</a>
+    </section>
+
+
+    <!-- ===================== ABOUT INTRO ===================== -->
+    <section class="section" id="about">
+      <div class="container split">
+        <div class="split__media collage reveal">
+          <div class="frame frame--outline ratio-4-5 collage__main">
+            <img src="assets/images/ambience/grand-dining-hall.jpg"
+                 srcset="assets/images/ambience/grand-dining-hall-800.jpg 800w,
+                         assets/images/ambience/grand-dining-hall.jpg 1098w"
+                 sizes="(max-width: 992px) 80vw, 40vw"
+                 alt="The grand dining hall at VELORA with gilded panels and a chandelier"
+                 loading="lazy" decoding="async">
+          </div>
+          <div class="frame ratio-1-1 collage__small">
+            <img src="assets/images/ambience/candlelit-table-roses.jpg"
+                 alt="A table with a candle and fresh roses"
+                 loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="split__text reveal" data-delay="120">
+          <p class="eyebrow eyebrow--left">About VELORA</p>
+          <h2 class="section-title">A Table Worth Slowing Down For</h2>
+          <div class="gold-rule gold-rule--left"></div>
+          <p style="margin-top: 1.6rem;">
+            VELORA was imagined as a place where dinner becomes an occasion. Every plate is
+            composed with care, every room is lit to flatter, and every guest is welcomed as if
+            they were the only table of the night.
+          </p>
+          <p>
+            Our kitchen celebrates the finest seasonal ingredients, from the rich, slow-cooked
+            flavours of India to the classics of Italy and the freshest catch of the sea.
+          </p>
+          <div class="stat-row">
+            <div><strong>Seasonal</strong><span>Menus</span></div>
+            <div><strong>Candlelit</strong><span>Dining rooms</span></div>
+            <div><strong>Private</strong><span>Celebrations</span></div>
+          </div>
+          <a class="btn" href="about.html">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== SIGNATURE DISHES ===================== -->
+    <section class="section section--charcoal" id="signature">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Signature Dishes</p>
+          <h2 class="section-title">Plates We Are Known For</h2>
+          <div class="gold-rule"></div>
+        </div>
+
+        <!-- Filled by js/home.js from js/menu-data.js -->
+        <div class="dish-grid dish-grid--four" id="signatureGrid"></div>
+
+        <div class="section-footer">
+          <a class="btn" href="menu.html">View Full Menu</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== CHEF'S SPECIAL ===================== -->
+    <section class="section" id="chef-special">
+      <div class="container split split--reverse">
+        <div class="split__media reveal">
+          <div class="frame frame--outline ratio-3-2" data-photo-frame>
+            <div class="photo-placeholder" aria-hidden="true">
+              <span class="photo-placeholder__mark">V</span>
+              <span class="photo-placeholder__text">Photo coming soon</span>
+            </div>
+            <img src="assets/images/dishes/chefs-tasting-journey.jpg"
+                 alt="Chef's tasting journey: a selection of five plated courses on a marble table"
+                 loading="lazy" decoding="async" data-hide-on-error>
+          </div>
+        </div>
+
+        <div class="split__text reveal" data-delay="120">
+          <p class="eyebrow eyebrow--left">Chef's Special</p>
+          <h2 class="section-title" id="chefName">Chef's Tasting Journey</h2>
+          <div class="gold-rule gold-rule--left"></div>
+          <p style="margin-top: 1.6rem;" id="chefDescription"></p>
+          <p class="chef-special__price" id="chefPrice"></p>
+
+          <div class="chef-special__actions">
+            <button class="btn btn--gold" type="button" data-action="add-to-cart" data-dish-id="chefs-tasting-journey">Add to Cart</button>
+            <button class="btn" type="button" data-action="view-details" data-dish-id="chefs-tasting-journey">Customize</button>
+          </div>
+          <p class="chef-special__note">Best enjoyed with a reservation. Please mention allergies when you order.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== AMBIENCE ===================== -->
+    <section class="section section--charcoal" id="ambience">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">The Ambience</p>
+          <h2 class="section-title">Rooms Made for Evenings</h2>
+          <div class="gold-rule"></div>
+          <p>Gold light, deep velvet and quiet corners. Choose the room that suits your evening.</p>
+        </div>
+
+        <div class="ambience-grid">
+          <figure class="ambience-item img-reveal">
+            <img src="assets/images/ambience/palm-court-lounge.jpg"
+                 srcset="assets/images/ambience/palm-court-lounge-800.jpg 800w,
+                         assets/images/ambience/palm-court-lounge.jpg 1024w"
+                 sizes="(max-width: 700px) 100vw, 45vw"
+                 alt="The Palm Court lounge with round tables and soft candlelight"
+                 loading="lazy" decoding="async">
+            <figcaption><small>Main dining room</small>The Palm Court</figcaption>
+          </figure>
+
+          <figure class="ambience-item img-reveal" data-delay="120">
+            <img src="assets/images/ambience/burgundy-mirror-room.jpg"
+                 srcset="assets/images/ambience/burgundy-mirror-room-800.jpg 800w,
+                         assets/images/ambience/burgundy-mirror-room.jpg 1529w"
+                 sizes="(max-width: 700px) 100vw, 30vw"
+                 alt="A burgundy velvet room with gilded mirrors"
+                 loading="lazy" decoding="async">
+            <figcaption><small>Intimate dining</small>The Mirror Room</figcaption>
+          </figure>
+
+          <figure class="ambience-item img-reveal" data-delay="240">
+            <img src="assets/images/ambience/skyline-private-dining.jpg"
+                 srcset="assets/images/ambience/skyline-private-dining-800.jpg 800w,
+                         assets/images/ambience/skyline-private-dining.jpg 1024w"
+                 sizes="(max-width: 700px) 100vw, 30vw"
+                 alt="A long private dining table beneath a crystal chandelier with a city view"
+                 loading="lazy" decoding="async">
+            <figcaption><small>Private dining</small>The Skyline Table</figcaption>
+          </figure>
+        </div>
+
+        <div class="section-footer">
+          <a class="btn" href="gallery.html">Open the Gallery</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Guest Voices</p>
+          <h2 class="section-title">Kind Words From Our Table</h2>
+          <div class="gold-rule"></div>
+        </div>
+
+        <!-- Filled by js/home.js from VELORA_CONFIG.testimonials -->
+        <div class="testimonial-grid" id="testimonialGrid"></div>
+      </div>
+    </section>
+
+
+    <!-- ===================== SPECIAL OFFERS ===================== -->
+    <section class="section section--charcoal" id="offers">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Special Offers</p>
+          <h2 class="section-title">A Little Something Extra</h2>
+          <div class="gold-rule"></div>
+          <p>Copy a code and paste it into your cart when you order.</p>
+        </div>
+
+        <!-- Filled by js/home.js from VELORA_CONFIG.promoCodes -->
+        <div class="offer-grid" id="offerGrid"></div>
+      </div>
+    </section>
+
+
+    <!-- ===================== RESERVATION CTA ===================== -->
+    <section class="cta-band" id="reserve">
+      <div class="cta-band__media">
+        <img src="assets/images/ambience/restaurant-exterior-night.jpg"
+             srcset="assets/images/ambience/restaurant-exterior-night-800.jpg 800w,
+                     assets/images/ambience/restaurant-exterior-night.jpg 1290w"
+             sizes="100vw"
+             alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="container reveal">
+        <p class="eyebrow">Reserve Your Evening</p>
+        <h2 class="section-title">Your Table Is Waiting</h2>
+        <p>Tell us the date, the time and the occasion. We will take care of the rest.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="reservation.html">Book a Table</a>
+          <a class="btn" href="menu.html">Order From the Menu</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- The footer is created by js/layout.js -->
+  <footer id="siteFooter"></footer>
+
+  <!-- Scripts: the order matters. Each file can use the ones above it. -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/dish-ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

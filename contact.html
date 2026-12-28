@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact | VELORA Fine Dining</title>
+  <meta name="description" content="Contact VELORA: address, opening hours, WhatsApp and a message form.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript><style>.preloader { display: none; }</style></noscript>
+</head>
+
+<body data-page="contact">
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__mark"></span>
+      <span class="preloader__word">VELORA</span>
+      <span class="preloader__line"></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--compact">
+      <div class="page-hero__media" data-parallax="0.1">
+        <img src="assets/images/ambience/dark-wood-dining-room.jpg"
+             srcset="assets/images/ambience/dark-wood-dining-room-800.jpg 800w,
+                     assets/images/ambience/dark-wood-dining-room.jpg 1024w"
+             sizes="100vw" alt="" fetchpriority="high">
+      </div>
+      <div class="container page-hero__content">
+        <p class="eyebrow eyebrow--left">Contact</p>
+        <h1>We Would Love to Hear From You</h1>
+        <p>Questions, celebrations, private dining or feedback. Reach us in whichever way suits you.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(2.5rem, 5vw, 4rem);">
+      <div class="container form-layout">
+
+        <!-- ===================== CONTACT FORM ===================== -->
+        <div class="form-card reveal">
+          <h2>Send Us a Message</h2>
+          <p class="form-card__intro">Your message opens in WhatsApp, ready for you to send.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="contactName">Name *</label>
+                <input type="text" id="contactName" name="name" autocomplete="name" placeholder="Your name" required>
+                <p class="field__error" id="contactNameError"></p>
+              </div>
+
+              <div class="field">
+                <label for="contactEmail">Email *</label>
+                <input type="email" id="contactEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+                <p class="field__error" id="contactEmailError"></p>
+              </div>
+
+              <div class="field field--full">
+                <label for="contactSubject">Subject *</label>
+                <select id="contactSubject" name="subject" required>
+                  <option value="">Select a subject</option>
+                  <option>General enquiry</option>
+                  <option>Private dining or events</option>
+                  <option>Feedback</option>
+                  <option>Press and partnerships</option>
+                </select>
+                <p class="field__error" id="contactSubjectError"></p>
+              </div>
+
+              <div class="field field--full">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" name="message" rows="5" maxlength="800" placeholder="How can we help?" required></textarea>
+                <p class="field__error" id="contactMessageError"></p>
+              </div>
+            </div>
+
+            <button class="btn btn--gold btn--block" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.3 19.3l-4.8 1.2Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .7a4 4 0 0 1-2-2l.7-1-1-2L9 8.5Z"/></svg>
+              <span>Send via WhatsApp</span>
+            </button>
+
+            <p class="form-success" id="contactSuccess" role="status" hidden>
+              WhatsApp should now be open with your message ready. Please press <strong>Send</strong>.
+            </p>
+          </form>
+        </div>
+
+        <!-- ===================== DETAILS ===================== -->
+        <aside class="aside-stack">
+          <div class="info-card reveal">
+            <h3>Visit &amp; Contact</h3>
+            <ul class="info-list" id="contactDetails"></ul>
+            <div class="contact-actions">
+              <button class="btn btn--gold btn--sm" type="button" id="contactWhatsappBtn">Chat on WhatsApp</button>
+              <a class="btn btn--sm" id="contactEmailBtn" href="#">Email Us</a>
+            </div>
+          </div>
+
+          <div class="info-card reveal" data-delay="100">
+            <h3>Opening Hours</h3>
+            <ul class="hours-list" id="contactHours"></ul>
+          </div>
+
+          <div class="info-card reveal" data-delay="200">
+            <h3>Follow VELORA</h3>
+            <div class="social-links" id="contactSocial"></div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===================== MAP ===================== -->
+    <section class="section section--charcoal" style="padding-block: clamp(3rem, 6vw, 5rem);">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom: 2rem;">
+          <p class="eyebrow">Find Us</p>
+          <h2 class="section-title">Our Location</h2>
+          <div class="gold-rule"></div>
+        </div>
+
+        <!-- The map address is set in js/config.js (map.query) -->
+        <div class="map-frame">
+          <iframe id="mapFrame" title="Map showing the VELORA location" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="map-caption">The map shows a placeholder location. Set your real address in js/config.js.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/dish-ui.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
